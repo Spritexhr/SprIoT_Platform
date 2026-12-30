@@ -1,0 +1,121 @@
+name: Fullstack & Repo Hygiene CI
+
+on:
+  push:
+    branches: ["main", "Beta_version"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend test & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Run unit tests
+        run: npm test
+      - name: Build production bundle
+        run: npm run build
+
+  mcp:
+    name: MCP unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package
+        run: python -m pip install --upgrade pip && pip install -e .
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+  simulation:
+    name: Simulation unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: simulation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+  repo-hygiene:
+    name: Repo hygiene & docs link check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check forbidden tracked files
+        run: |
+          if [ -n "$(git ls-files '*.pyc')" ]; then
+            echo "ERROR: Tracked .pyc files found:" >&2
+            git ls-files '*.pyc' >&2
+            exit 1
+          fi
+          if [ -n "$(git ls-files AGENTS.md CLAUDE.md AGENTS.local.md CLAUDE.local.md)" ]; then
+            echo "ERROR: Local AI instruction files must not be committed:" >&2
+            git ls-files AGENTS.md CLAUDE.md AGENTS.local.md CLAUDE.local.md >&2
+            exit 1
+          fi
+      - name: Check Markdown relative links
+        run: |
+          python - <<'PY'
+          import posixpath, re, subprocess, sys
+          from urllib.parse import unquote
+
+          files = [
+              p for p in subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8").split("\0")
+              if p
+          ]
+          file_set = set(files)
+          md_files = [f for f in files if f.endswith(".md")]
+
+          broken = []
+          for f in md_files:
+              with open(f, "r", encoding="utf-8", errors="ignore") as fh:
+                  content = fh.read()
+              content = re.sub(r"```.*?```", "", content, flags=re.S)
+              for m in re.finditer(r"\[[^\]]*\]\(([^)]+)\)", content):
+                  raw = m.group(1).strip().strip("<>")
+                  target = unquote(raw.split("#", 1)[0].split("?", 1)[0])
+                  if not target or target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  resolved = posixpath.normpath(posixpath.join(posixpath.dirname(f), target))
+                  if resolved not in file_set and not any(x.startswith(resolved + "/") for x in files):
+                      broken.append((f, target, resolved))
+
+          if broken:
+              print(f"Broken relative links found ({len(broken)}):", file=sys.stderr)
+              for src, target, resolved in broken:
+                  print(f"  {src} -> {target} (resolved: {resolved})", file=sys.stderr)
+              sys.exit(1)
+          print(f"OK: checked {len(md_files)} markdown files, 0 broken relative links.")
+          PY
