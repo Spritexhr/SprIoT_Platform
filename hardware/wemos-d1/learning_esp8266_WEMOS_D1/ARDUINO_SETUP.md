@@ -142,8 +142,8 @@ Sending JSON: {"sensor_name":"温湿度传感器","sensor_id":"DHT11-ESP01-001",
 在Django服务器端运行：
 
 ```bash
-cd d:\learning\graduation_thesis\platform\mqtt_platform
-python manage.py mqtt_client
+cd iot_control_platform
+python manage.py mqtt_runner
 ```
 
 您应该看到类似的输出：
@@ -317,7 +317,7 @@ String jsonMessage = String(jsonBuffer);
 
 ## 参考文档
 
-- [MQTT_README.md](platform/mqtt_platform/MQTT_README.md) - MQTT配置说明
-- [DATA_FORMAT.md](platform/mqtt_platform/DATA_FORMAT.md) - 数据格式详细说明
-- [JSONFIELD_GUIDE.md](platform/mqtt_platform/JSONFIELD_GUIDE.md) - JSONField使用指南
+- [MQTT 服务设计](../../../docs/backend/backend_design/mqtt_service_design.md) - MQTT 配置与服务架构说明
+- [硬件程序设计](../../../docs/hardware/hardware_code_design.md) - 通信协议与数据格式详细说明
+- [Django 模型设计](../../../docs/backend/backend_design/django_models_design.md) - 数据模型说明
 

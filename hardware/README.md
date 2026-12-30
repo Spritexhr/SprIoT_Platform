@@ -82,7 +82,7 @@ hardware/
 
 | 文档 | 说明 |
 |-----|------|
-| [硬件程序设计](../docs/hardware_code/hardware_code_design.md) | MQTT 连接、form 文件核心作用 |
-| [嵌入式编写指南](../docs/hardware_code/hardware_guide.md) | 符合后端规范的固件编写步骤 |
+| [硬件程序设计](../docs/hardware/hardware_code_design.md) | MQTT 连接、form 文件核心作用 |
+| [嵌入式编写指南](../docs/hardware/hardware_guide.md) | 符合后端规范的固件编写步骤 |
 | [项目概述](../docs/PROJECT_DOCUMENTATION.md) | 通信协议、主题结构 |
 | [部署前准备](../docs/deployment/before_deploy.md) | EMQX 安装 |

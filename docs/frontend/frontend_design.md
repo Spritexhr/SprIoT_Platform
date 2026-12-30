@@ -179,7 +179,7 @@ Project 工业场景可以使用工程蓝白图纸视觉，但仍复用平台布
 本地验证：
 
 ```bash
-cd /Users/xhr_mac/server/iot_control_platform/frontend
+cd /path/to/SprIoT_Platform/frontend
 npm run dev
 npm run build
 ```
@@ -187,7 +187,7 @@ npm run build
 生产前端由 nginx 提供构建产物，不是 Vite dev server。源码修改后必须重建：
 
 ```bash
-cd /Users/xhr_mac/server/iot_control_platform
+cd /path/to/SprIoT_Platform
 docker compose build frontend
 docker compose up -d frontend
 ```

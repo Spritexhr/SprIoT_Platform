@@ -9,10 +9,8 @@
 #define DHTTYPE DHT11
 
 // WiFi配置
-const char* ssid = "Xiaomi_soon";
-const char* password = "174222SUN";
-// const char* ssid = "XHR_iPhone";
-// const char* password = "12345678aA";
+const char* ssid = "YOUR_WIFI_SSID";          // 部署前请修改
+const char* password = "YOUR_WIFI_PASSWORD";  // 部署前请修改
 
 // MQTT配置
 const char* mqtt_server = "YOUR_MQTT_BROKER_IP";  // 部署前请修改

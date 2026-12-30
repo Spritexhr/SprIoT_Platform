@@ -765,7 +765,7 @@ MCP Client → MCP Server → Django API
 
 - stdio：依赖本机进程权限和 Host 配置；
 - 当前 HTTP：只绑定宿主机 `127.0.0.1`，尚未实现 MCP OAuth；
-- 当前 HTTP 不能直接经 frpc 暴露到公网。
+- 当前 HTTP 不能直接经反向代理或内网穿透暴露到公网。
 
 ### 12.2 MCP Server 到 Django API
 
@@ -868,7 +868,7 @@ Streamable HTTP 模式必须提供固定的 `IOT_MCP_CONFIRMATION_SECRET`。stdi
 创建独立环境：
 
 ```bash
-cd /Users/xhr_mac/server/iot_control_platform/mcp
+cd /path/to/SprIoT_Platform/mcp
 python -m venv .venv
 .venv/bin/pip install -e .
 ```
@@ -899,7 +899,7 @@ export IOT_MCP_TRANSPORT=stdio
 {
   "mcpServers": {
     "iot-platform": {
-      "command": "/Users/xhr_mac/server/iot_control_platform/mcp/.venv/bin/iot-mcp",
+      "command": "/path/to/SprIoT_Platform/mcp/.venv/bin/iot-mcp",
       "env": {
         "IOT_API_BASE_URL": "http://127.0.0.1:8000/api",
         "IOT_API_USERNAME": "your_dedicated_agent_account",
@@ -928,7 +928,7 @@ MCP_HOST_PORT=48082
 启动：
 
 ```bash
-cd /Users/xhr_mac/server/iot_control_platform
+cd /path/to/SprIoT_Platform
 docker compose build
 docker compose up -d
 ```

@@ -16,13 +16,13 @@ docker exec -it iot-backend python manage.py shell
 
 ```bash
 # 在 iot_control_platform/ 后端目录
-/Users/xhr_mac/miniconda3/envs/iot_platform_env/bin/python manage.py shell
+python manage.py shell
 ```
 
 或使用 iPython（如已安装）以获得更好体验：
 
 ```bash
-/Users/xhr_mac/miniconda3/envs/iot_platform_env/bin/python manage.py shell -i ipython
+python manage.py shell -i ipython
 ```
 
 ---
@@ -529,7 +529,7 @@ broker = get_config('mqtt_broker', '127.0.0.1')
 port = get_config('mqtt_port', 1883, int)
 ```
 
-**初始化命令**：`/Users/xhr_mac/miniconda3/envs/iot_platform_env/bin/python manage.py configure --init` 将 `platform_settings/defaults.py` 中的默认值写入数据库；不带参数运行 `configure` 可进入交互式 wizard。详见 [platform_settings_guide.md](./platform_settings_guide.md)。
+**初始化命令**：`python manage.py configure --init` 将 `platform_settings/defaults.py` 中的默认值写入数据库；不带参数运行 `configure` 可进入交互式 wizard。详见 [platform_settings_guide.md](./platform_settings_guide.md)。
 
 ### 9.2 Plugin（插件登记）
 

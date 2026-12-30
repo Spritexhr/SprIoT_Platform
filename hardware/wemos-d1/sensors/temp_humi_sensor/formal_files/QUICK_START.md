@@ -321,7 +321,7 @@ iot/sensors/DHT11-WEMOS-001/status
 
 - 📖 [详细功能说明](README_V2.md)
 - 🔄 [版本对比](VERSION_COMPARISON.md)
-- 🎓 [Django Model 文档](../models.py)
+- 🎓 [Django 模型设计](../../../../../docs/backend/backend_design/django_models_design.md)
 
 ## 💡 技术支持
 

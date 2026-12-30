@@ -283,11 +283,11 @@ def handle_sensor_data(sensor_id, payload):
 
 ## 📄 许可证
 
-本项目用于毕业设计学习使用。
+本项目基于 MIT License 开源，详见仓库根目录 `LICENSE`。
 
-## 👤 作者
+## 👤 项目
 
-毕业设计项目 - IoT 控制平台
+SprIoT_Platform - 全栈物联网控制平台
 
 ---
 

@@ -346,10 +346,10 @@ const ORDER = [
 Project 前端由 nginx 提供构建产物，修改源码后必须重建：
 
 ```bash
-cd /Users/xhr_mac/server/iot_control_platform/frontend
+cd /path/to/SprIoT_Platform/frontend
 npm run build
 
-cd /Users/xhr_mac/server/iot_control_platform
+cd /path/to/SprIoT_Platform
 docker compose build frontend
 docker compose up -d frontend
 ```

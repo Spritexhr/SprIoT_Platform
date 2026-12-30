@@ -147,7 +147,7 @@ const char* sensor_id = "DHT11-WEMOS-001";  // 改为你的唯一ID
 ```
 === WEMOS D1 温湿度传感器 (WiFi + MQTT) ===
 ✓ DHT传感器初始化完成
-连接WiFi: Xiaomi_soon
+连接WiFi: YOUR_WIFI_SSID
 ..........
 ✓ WiFi连接成功！
 IP地址: 192.168.1.100
@@ -162,8 +162,8 @@ IP地址: 192.168.1.100
 在 Django 服务器端运行：
 
 ```bash
-cd platform/mqtt_platform
-python manage.py mqtt_client
+cd iot_control_platform
+python manage.py mqtt_runner
 ```
 
 您应该看到类似输出：
@@ -284,7 +284,7 @@ if (sensorData.temperature < -40 || sensorData.temperature > 80) {
 
 - [DHT11 基础示例](dht11_basic.ino) - 仅串口输出的简单版本
 - [DHT11 故障排除指南](DHT11_TROUBLESHOOTING.md) - 硬件问题排查
-- [WEMOS D1 学习指南](../README.md) - 完整的学习文档
+- [WEMOS D1 学习指南](../../README.md) - 完整的学习文档
 - [Arduino 配置说明](../../ARDUINO_SETUP.md) - Arduino UNO + ESP-01 配置
 
 ---

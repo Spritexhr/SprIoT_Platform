@@ -74,7 +74,7 @@ npm --version
 ### 3.1 进入后端目录并创建虚拟环境
 
 ```bash
-cd d:\learning\graduation_thesis
+cd /path/to/SprIoT_Platform
 python -m venv .venv
 
 # 激活虚拟环境
@@ -267,7 +267,7 @@ python manage.py migrate
 
 **终端 1 - 后端：**
 ```bash
-cd d:\learning\graduation_thesis
+cd /path/to/SprIoT_Platform
 .\.venv\Scripts\Activate.ps1
 cd iot_control_platform
 python manage.py runserver 0.0.0.0:8000
@@ -275,7 +275,7 @@ python manage.py runserver 0.0.0.0:8000
 
 **终端 2 - 前端：**
 ```bash
-cd d:\learning\graduation_thesis\frontend
+cd /path/to/SprIoT_Platform\frontend
 npm run dev
 ```
 
