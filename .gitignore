@@ -48,3 +48,11 @@ simulation/webui/runtime/
 
 # 私密课程作业与参考资料（仅保留在本机，不上传 GitHub）
 docs/not_uploaded_to_github_documents/
+
+# AI 协作本地配置（个人机器路径与偏好仅留本机，不入库）
+AGENTS.md
+AGENTS.local.md
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.codex/
