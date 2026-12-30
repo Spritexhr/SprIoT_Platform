@@ -26,7 +26,7 @@
 
 | 文档 | 说明 |
 |------|------|
-| [Django 模型设计](backend/backend_design/djange_models_design.md) | Sensor/Device、Project 场景成员、AutomationRule、ControlScheme 与删除语义 |
+| [Django 模型设计](backend/backend_design/django_models_design.md) | Sensor/Device、Project 场景成员、AutomationRule、ControlScheme 与删除语义 |
 | [MQTT 服务设计](backend/backend_design/mqtt_service_design.md) | mqtt_service、BaseCommandSendService 基类、send_service、handler 架构与自动重连 |
 | [自动化规则设计](backend/backend_design/AutomationRules_design.md) | engine、head_files、脚本执行流程、安全沙箱与完整示例 |
 | [Project 场景模块设计](backend/backend_design/project_design.md) | 项目/房间/成员模型、实时链路、四类视图与结构化控制 |
@@ -86,6 +86,14 @@
 
 ---
 
+## 工业控制案例参考
+
+| 文档 | 说明 |
+|------|------|
+| [Luyben 乙苯全厂控制参考方案](development_plans/Luyben乙苯全厂控制详细实施方案.md) | 基于 AIChE Journal 文献的 L1 控制结构建模参考（与 `simulation/manifests/luyben_eb.yaml` 配套） |
+
+---
+
 ## 更新日志
 
 | 版本 | 说明 |
@@ -126,6 +134,8 @@ docs/
 ├── simulation/                      # 仿真（虚拟传感器/设备）
 │   ├── simulation_guide.md
 │   └── testing_guide.md
+├── development_plans/               # 工业控制参考案例
+│   └── Luyben乙苯全厂控制详细实施方案.md
 └── update_notes/                    # 版本更新日志
     ├── 0.11_update_notes.md
     ├── 0.10_update_notes.md

@@ -39,7 +39,7 @@
 #### 1.3.2 部署步骤
 1.  **克隆项目并进入根目录**：
     ```bash
-    cd graduation_thesis
+    cd SprIoT_Platform
     ```
 2.  **配置环境变量**：
     复制 `.env.example` 为 `.env` 并根据实际情况修改（特别是数据库密码和 MQTT 服务器地址）。
@@ -156,7 +156,7 @@
 
 | 文档 | 说明 |
 |------|------|
-| [Django 模型设计](backend/backend_design/djange_models_design.md) | Sensor/Device、Project 场景成员、AutomationRule、ControlScheme 与删除语义 |
+| [Django 模型设计](backend/backend_design/django_models_design.md) | Sensor/Device、Project 场景成员、AutomationRule、ControlScheme 与删除语义 |
 | [MQTT 服务设计](backend/backend_design/mqtt_service_design.md) | mqtt_service、BaseCommandSendService 基类、handler 架构、自动重连 |
 | [自动化规则设计](backend/backend_design/AutomationRules_design.md) | engine、head_files、安全沙箱、脚本执行流程与完整示例 |
 | [Project 场景模块设计](backend/backend_design/project_design.md) | 项目/房间/成员模型、实时通道、视图与控制方案 |

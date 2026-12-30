@@ -2,8 +2,8 @@
 
 > 文档版本：1.0  
 > 日期：2026-06-29  
-> 实施状态：基础数据、成员、视图入口、ControlScheme 和 AutomationRule 已通过 Docker 中的 Django shell 创建到运行库 MySQL；所有控制默认停用。  
-> 适用范围：现有 `EB` Project 中的 `01 制乙苯车间`和`02 乙苯分离车间`。  
+> 实施状态：参考案例说明（可按本文配置在平台中创建对应 Project/车间、基础数据、成员、视图入口、ControlScheme 和 AutomationRule；所有控制建议默认停用）。  
+> 适用范围：示例 `EB` Project 中的 `01 制乙苯车间`和`02 乙苯分离车间`。  
 > 文献依据：William L. Luyben, *Design and Control of the Ethyl Benzene Process*, AIChE Journal, 57(3), 655-670, 2011, DOI: 10.1002/aic.12289。  
 > 本系统用于教学模拟，不面向真实化工生产。
 
@@ -22,7 +22,7 @@
 - 不修改 `Sensor`、`Device` 主模型；
 - 不增加脚本冲突或执行器占用校验。
 
-本次没有新建 `EB-LUYBEN` Project。运行库已经存在：
+本案例不单独新建 `EB-LUYBEN` Project，而是建议复用如下苯乙烯工厂示例结构：
 
 ```text
 Project EB：苯乙烯生产工厂
@@ -764,7 +764,7 @@ docker exec iot-backend python manage.py shell -c "from projects.models import P
 3. `PIC0201`、`PIC0202` 和 `FIC0103` 的参数是教学初值，因为论文没有给出完整整定结果。
 4. 温度控制器参数已从论文分钟制积分时间换算为当前控制器的秒制 Ki。
 5. 所有命令需要模拟 Device 回传 check_code；没有模拟节点时请保持控制停用。
-6. 当前系统实际数据库是 Docker MySQL，后续检查必须继续使用 `docker exec iot-backend`，不要查看本地 SQLite。
+6. Docker 部署默认使用 MySQL，排查容器数据时应通过 `docker exec iot-backend` 检查，避免误看本地 SQLite。
 7. 前端源码修改后必须重新构建 frontend 镜像才能上线。
 
 ## 十四、虚拟传感器与设备
@@ -836,13 +836,13 @@ set_setpoint {value|val} → setpoint
 只校验，不连接 broker：
 
 ```bash
-/Users/xhr_mac/miniconda3/envs/iot_platform_env/bin/python simulation/run.py --check -m luyben_eb
+python simulation/run.py --check -m luyben_eb
 ```
 
 启动全部 53 个节点：
 
 ```bash
-/Users/xhr_mac/miniconda3/envs/iot_platform_env/bin/python simulation/run.py -m luyben_eb
+python simulation/run.py -m luyben_eb
 ```
 
 停止使用 `Ctrl-C`。

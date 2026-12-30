@@ -1,0 +1,61 @@
+name: Bug 反馈
+description: 报告功能异常、崩溃、安全或部署问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈问题！请尽量提供复现步骤与关键日志。
+        **注意**：涉及安全漏洞请勿在此公开提交，请参阅 [SECURITY.md](../../SECURITY.md)。
+  - type: dropdown
+    id: module
+    attributes:
+      label: 涉及模块
+      options:
+        - iot_control_platform（Django 后端 / MQTT）
+        - frontend（Vue 3 前端 / P&ID 画板）
+        - mcp（MCP Server）
+        - simulation（仿真平台 / WebUI）
+        - hardware（ESP32 / ESP8266 固件）
+        - docker / deploy（容器与部署）
+        - docs（文档）
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 分支 / 提交
+      placeholder: 例如：Beta_version @ 66f576a 或 v0.11
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      placeholder: 例如：Docker Compose (Ubuntu 22.04) / 本地 Python 3.12 + Node 20
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 清晰说明发生了什么，以及你的预期行为。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 执行 ...
+        2. 访问 ...
+        3. 看到报错 ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志或截图
+      description: 粘贴前请务必移除密码、JWT Token、SECRET_KEY、公网 IP 等敏感信息！
+      render: shell

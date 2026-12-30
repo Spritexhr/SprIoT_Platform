@@ -1,0 +1,37 @@
+name: 功能建议
+description: 提出新功能、架构改进或文档完善建议
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: 涉及模块
+      options:
+        - iot_control_platform（Django 后端 / MQTT）
+        - frontend（Vue 3 前端 / P&ID 画板）
+        - mcp（MCP Server）
+        - simulation（仿真平台 / WebUI）
+        - hardware（ESP32 / ESP8266 固件）
+        - docker / ci / docs
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 背景与痛点
+      description: 你想解决什么问题或满足什么使用场景？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望方案
+      description: 你希望如何实现或表现？是否有替代方案？
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充信息
+      description: 可附参考设计、协议示例或相关 Issue/PR 链接。

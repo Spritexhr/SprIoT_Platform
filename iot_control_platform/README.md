@@ -152,7 +152,7 @@ python manage.py runserver
 
 ### 部署步骤
 
-1. 在项目根目录 `graduation_thesis/` 下，复制环境变量并修改：
+1. 在项目根目录 `SprIoT_Platform/` 下，复制环境变量并修改：
 
 ```bash
 cp .env.example .env
@@ -295,7 +295,7 @@ docker compose exec backend python manage.py createsuperuser
 | 文档 | 说明 |
 |-----|------|
 | [项目概述](../docs/PROJECT_DOCUMENTATION.md) | 系统设计、通信协议、数据库建模 |
-| [Django 模型设计](../docs/backend/backend_design/djange_models_design.md) | 数据模型详细说明 |
+| [Django 模型设计](../docs/backend/backend_design/django_models_design.md) | 数据模型详细说明 |
 | [Django 模型使用](../docs/backend/backend_user_guide/django_models_guide.md) | Shell 中 CRUD 与查询 |
 | [MQTT 服务设计](../docs/backend/backend_design/mqtt_service_design.md) | mqtt_service、handler、send_service |
 | [MQTT 服务使用](../docs/backend/backend_user_guide/mqtt_service_guide.md) | 命令发送、手动初始化 |
@@ -309,8 +309,8 @@ docker compose exec backend python manage.py createsuperuser
 - Django 文档：https://docs.djangoproject.com/
 - MQTT 协议：https://mqtt.org/
 - EMQX 文档：https://www.emqx.io/docs/
-- Wemos D1 文档：参见 `../learning_esp8266_WEMOS_D1/`
+- Wemos D1 文档：参见 `../hardware/wemos-d1/learning_esp8266_WEMOS_D1/`
 
 ## 许可证
 
-本项目为毕业设计项目
+本项目基于 MIT License 开源，详见仓库根目录 `LICENSE`。
