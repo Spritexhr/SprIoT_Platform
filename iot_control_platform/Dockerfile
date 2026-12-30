@@ -1,6 +1,9 @@
 # 物联网控制平台 - Django 后端镜像
 # 使用 Python 3.12 轻量级镜像
-FROM docker.m.daocloud.io/library/python:3.12-slim
+ARG DOCKER_REGISTRY_PREFIX=
+FROM ${DOCKER_REGISTRY_PREFIX}python:3.12-slim
+
+ARG PIP_INDEX_URL=https://pypi.org/simple
 
 # 设置工作目录
 WORKDIR /app
@@ -12,9 +15,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     pkg-config \
     && rm -rf /var/lib/apt/lists/*
 
-# 复制依赖文件并安装 Python 包（使用国内镜像源）
+# 复制依赖文件并安装 Python 包（默认官方 PyPI，可通过 PIP_INDEX_URL 构建参数切换国内镜像）
 COPY requirements.txt .
-RUN pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt
+RUN pip install --no-cache-dir -i "${PIP_INDEX_URL}" -r requirements.txt
 
 # 复制项目代码
 COPY . .

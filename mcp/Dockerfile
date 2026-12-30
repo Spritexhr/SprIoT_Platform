@@ -1,11 +1,14 @@
-FROM docker.m.daocloud.io/library/python:3.12-slim
+ARG DOCKER_REGISTRY_PREFIX=
+FROM ${DOCKER_REGISTRY_PREFIX}python:3.12-slim
+
+ARG PIP_INDEX_URL=https://pypi.org/simple
 
 WORKDIR /app
 
 COPY pyproject.toml README.md ./
 COPY iot_mcp ./iot_mcp
 
-RUN pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple .
+RUN pip install --no-cache-dir -i "${PIP_INDEX_URL}" .
 
 ENV IOT_MCP_TRANSPORT=streamable-http \
     IOT_MCP_HOST=0.0.0.0 \

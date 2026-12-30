@@ -95,12 +95,15 @@ iot_control_platform/           # 项目根目录
 
 ### 3.2 服务说明
 
-| 服务        | 说明                         | 对外端口 |
+| 服务        | 说明                         | 默认绑定地址与端口 |
 |-------------|------------------------------|----------|
-| `mysql`     | MySQL 8.0 数据库             | 3307（可配置） |
-| `frontend`  | Vue 前端构建 + Nginx 提供静态文件与 API 代理 | 48080（可由 `.env:FRONTEND_PORT` 配置） |
-| `backend`   | Django REST API + Gunicorn + MQTT 客户端（连接 EMQX） | 8000 → 48081（Admin 直连，可由 `.env:ADMIN_PORT` 配置） |
-| 数据卷       | 持久化 MySQL 数据            | -        |
+| `mysql`     | MySQL 8.0 数据库             | `127.0.0.1:3307`（可由 `MYSQL_BIND_HOST` / `MYSQL_HOST_PORT` 配置） |
+| `redis`     | Redis 7（Channels + MQTT 命令总线） | `127.0.0.1:6379`（可由 `REDIS_BIND_HOST` / `REDIS_HOST_PORT` 配置） |
+| `frontend`  | Vue 前端构建 + Nginx 提供静态文件与 API/WS 代理 | `0.0.0.0:48080`（可由 `FRONTEND_BIND_HOST` / `FRONTEND_PORT` 配置） |
+| `backend`   | Django 6 ASGI + Gunicorn/Uvicorn（HTTP + WebSocket） | `127.0.0.1:48081`（Admin 直连，可由 `ADMIN_BIND_HOST` / `ADMIN_PORT` 配置） |
+| `mqtt_runner` | 独立 MQTT 订阅、落库与命令执行进程 | 无对外端口 |
+| `mcp`       | 标准 MCP 服务（Streamable HTTP） | `127.0.0.1:48082`（可由 `MCP_BIND_HOST` / `MCP_HOST_PORT` 配置） |
+| 数据卷       | 持久化 MySQL 与 Redis 数据    | -        |
 
 ---
 
@@ -116,28 +119,40 @@ cp .env.example .env               # Linux/Mac
 # 或 copy .env.example .env        # Windows
 ```
 
-然后编辑 `.env`，**务必修改 `DB_PASSWORD`** 和 `SECRET_KEY`：
+然后编辑 `.env`，**务必填写 `DB_PASSWORD`、`SECRET_KEY`、`IOT_MCP_CONFIRMATION_SECRET`**（`.env.example` 默认按安全基线设为 `DEBUG=False`，并仅将数据库 / Redis / Admin / MCP 绑定在 `127.0.0.1`）：
 
 ```env
-# Django 必备
-SECRET_KEY=your-secret-key-change-in-production
-DEBUG=True
-ALLOWED_HOSTS=*
+# Django 必备（可用 python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())" 生成）
+SECRET_KEY=replace-with-a-random-secret-key
+DEBUG=False
+ALLOWED_HOSTS=localhost,127.0.0.1
 
 # MySQL 数据库
 DB_NAME=iot_platform
 DB_USER=root
-DB_PASSWORD=你的MySQL密码
+DB_PASSWORD=你的MySQL强密码
 
-# 端口
+# 端口与绑定地址（安全默认：仅前端对外监听）
+MYSQL_BIND_HOST=127.0.0.1
 MYSQL_HOST_PORT=3307
+REDIS_BIND_HOST=127.0.0.1
+REDIS_HOST_PORT=6379
+FRONTEND_BIND_HOST=0.0.0.0
 FRONTEND_PORT=48080
+ADMIN_BIND_HOST=127.0.0.1
 ADMIN_PORT=48081
+MCP_BIND_HOST=127.0.0.1
+MCP_HOST_PORT=48082
+
+# 镜像源默认走官方源；若处于国内网络环境，可取消下面三行注释加速构建：
+# DOCKER_REGISTRY_PREFIX=docker.m.daocloud.io/library/
+# PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+# NPM_REGISTRY=https://registry.npmmirror.com
 ```
 
-> **注意**：`.env` 不再包含 MQTT 相关配置。MQTT broker、端口、用户名、密码等已迁移到 `PlatformConfig` 表，由 `configure` 命令在部署后维护（见 4.4）。
+> **注意**：`.env` 不再包含 MQTT 相关配置。MQTT broker、端口、用户名、密码等已迁移到 `PlatformConfig` 表，由 `configure` 命令在部署后维护（见 4.3）。
 >
-> 生产环境务必使用强密码，并修改 `SECRET_KEY`、`DEBUG=False`、`ALLOWED_HOSTS=yourdomain.com`。
+> 生产环境请将 `ALLOWED_HOSTS` 改为实际域名或 IP，**切勿**向公网直接暴露无密码的 Redis/MySQL 或未接入 OAuth 的 HTTP MCP 端口。
 
 如果 Django Admin 通过 HTTPS 反向代理域名访问，还需要在 `.env` 中配置完整 Origin（包含协议）：
 

@@ -220,8 +220,10 @@ cp .env.example .env
 | 变量 | 说明 | 示例 |
 |-----|------|------|
 | `DB_PASSWORD` | MySQL 密码 | 强密码 |
-| `SECRET_KEY` | Django 密钥（生产必改） | 随机字符串 |
-| `ALLOWED_HOSTS` | 允许的 Host（生产必改） | `yourdomain.com` |
+| `SECRET_KEY` | Django 密钥（`DEBUG=False` 时必填） | 强随机字符串 |
+| `DEBUG` | 调试开关（`.env.example` 默认 `False`） | `False`（本地开发可设 `True`） |
+| `ALLOWED_HOSTS` | 允许的 Host（默认 `localhost,127.0.0.1`） | `yourdomain.com` |
+| `IOT_MCP_CONFIRMATION_SECRET` | MCP 二阶段确认密钥（HTTP 模式必填） | 强随机字符串 |
 
 ### 7.3 MQTT 等业务配置
 
@@ -262,7 +264,8 @@ docker compose exec backend python manage.py configure \
 - [ ] （若需前端）Node.js 18+ 已安装
 - [ ] （若用 MySQL）MySQL 已安装，数据库已创建
 - [ ] （若用 Docker）Docker 与 Docker Compose 已安装
-- [ ] `.env` 已从 `.env.example` 复制并修改 `DB_PASSWORD` / `SECRET_KEY`
+- [ ] `.env` 已从 `.env.example` 复制并填写 `DB_PASSWORD`、`SECRET_KEY`、`IOT_MCP_CONFIRMATION_SECRET` 与准确的 `ALLOWED_HOSTS`
+- [ ] 默认仅对外暴露前端端口 `FRONTEND_PORT`；MySQL / Redis / Admin / MCP 保持绑定 `127.0.0.1`（或置于受控内网/认证反向代理后）
 - [ ] 启动后已通过 `configure` wizard 设置 MQTT 实际地址（默认 `127.0.0.1:1883` 仅占位）
 - [ ] 防火墙已开放必要端口（生产环境）
 - [ ] 嵌入式设备与服务器在同一网络或可访问 MQTT Broker

@@ -2,7 +2,7 @@ name: iot_control_platform
 
 services:
   mysql:
-    image: docker.m.daocloud.io/library/mysql:8.0
+    image: ${DOCKER_REGISTRY_PREFIX:-}mysql:8.0
     pull_policy: if_not_present
     container_name: iot-mysql
     environment:
@@ -11,7 +11,7 @@ services:
     volumes:
       - mysql_data:/var/lib/mysql
     ports:
-      - "${MYSQL_HOST_PORT:-3307}:3306"
+      - "${MYSQL_BIND_HOST:-127.0.0.1}:${MYSQL_HOST_PORT:-3307}:3306"
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     restart: unless-stopped
     healthcheck:
@@ -22,7 +22,7 @@ services:
       start_period: 30s
 
   redis:
-    image: docker.m.daocloud.io/library/redis:7-alpine
+    image: ${DOCKER_REGISTRY_PREFIX:-}redis:7-alpine
     pull_policy: if_not_present
     container_name: iot-redis
     # Streams 承载设备控制命令；AOF 将宿主机故障时的丢失窗口限制在约 1 秒。
@@ -30,7 +30,7 @@ services:
     volumes:
       - redis_data:/data
     ports:
-      - "${REDIS_HOST_PORT:-6379}:6379"
+      - "${REDIS_BIND_HOST:-127.0.0.1}:${REDIS_HOST_PORT:-6379}:6379"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -42,6 +42,9 @@ services:
     build:
       context: ./iot_control_platform
       dockerfile: Dockerfile
+      args:
+        DOCKER_REGISTRY_PREFIX: ${DOCKER_REGISTRY_PREFIX:-}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
     container_name: iot-backend
     environment:
       - DJANGO_SETTINGS_MODULE=config.settings
@@ -73,7 +76,7 @@ services:
       redis:
         condition: service_healthy
     ports:
-      - "0.0.0.0:${ADMIN_PORT:-48081}:8000"
+      - "${ADMIN_BIND_HOST:-127.0.0.1}:${ADMIN_PORT:-48081}:8000"
     restart: unless-stopped
     healthcheck:
       # gunicorn 真正监听端口前，必须先跑完 migrate + configure --init，
@@ -88,6 +91,9 @@ services:
     build:
       context: ./iot_control_platform
       dockerfile: Dockerfile
+      args:
+        DOCKER_REGISTRY_PREFIX: ${DOCKER_REGISTRY_PREFIX:-}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
     container_name: iot-mqtt-runner
     environment:
       - DJANGO_SETTINGS_MODULE=config.settings
@@ -139,6 +145,9 @@ services:
     build:
       context: ./iot_control_platform
       dockerfile: Dockerfile
+      args:
+        DOCKER_REGISTRY_PREFIX: ${DOCKER_REGISTRY_PREFIX:-}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
     container_name: iot-data-cleanup
     environment:
       - DJANGO_SETTINGS_MODULE=config.settings
@@ -188,6 +197,9 @@ services:
     build:
       context: ./mcp
       dockerfile: Dockerfile
+      args:
+        DOCKER_REGISTRY_PREFIX: ${DOCKER_REGISTRY_PREFIX:-}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
     container_name: iot-mcp
     environment:
       - IOT_API_BASE_URL=http://backend:8000/api
@@ -202,16 +214,19 @@ services:
       backend:
         condition: service_healthy
     ports:
-      - "127.0.0.1:${MCP_HOST_PORT:-48082}:8000"
+      - "${MCP_BIND_HOST:-127.0.0.1}:${MCP_HOST_PORT:-48082}:8000"
     restart: unless-stopped
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        DOCKER_REGISTRY_PREFIX: ${DOCKER_REGISTRY_PREFIX:-}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
     container_name: iot-frontend
     ports:
-      - "0.0.0.0:${FRONTEND_PORT:-48080}:80"
+      - "${FRONTEND_BIND_HOST:-0.0.0.0}:${FRONTEND_PORT:-48080}:80"
     depends_on:
       - backend
     restart: unless-stopped
