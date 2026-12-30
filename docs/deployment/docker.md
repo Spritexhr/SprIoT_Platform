@@ -125,7 +125,7 @@ cp .env.example .env               # Linux/Mac
 # Django 必备（可用 python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())" 生成）
 SECRET_KEY=replace-with-a-random-secret-key
 DEBUG=False
-ALLOWED_HOSTS=localhost,127.0.0.1
+ALLOWED_HOSTS=localhost,127.0.0.1,backend
 
 # MySQL 数据库
 DB_NAME=iot_platform
@@ -370,7 +370,7 @@ Docker 使用 MySQL 容器，不会读取本地 SQLite 或本地 MySQL 数据，
    ```
    SECRET_KEY=your-secret-key
    DEBUG=True
-   ALLOWED_HOSTS=localhost,127.0.0.1
+   ALLOWED_HOSTS=localhost,127.0.0.1,backend
    ```
 
 2. **docker-compose.yml**：backend 服务中有 `env_file: - .env`，Docker Compose 会读取 `.env` 并将其中变量**注入到容器的环境变量**中。
